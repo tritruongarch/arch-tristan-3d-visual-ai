@@ -94,8 +94,9 @@
   .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 36px; }
   .project { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; }
   .project:first-child { grid-column: 1 / -1; }
-  .project:first-child img { aspect-ratio: 16 / 9; }
+  .project:first-child img { aspect-ratio: 9 / 16; width: auto; max-width: 100%; height: min(88vh, 1080px); margin: 0 auto; display: block; background: #000; }
   .project img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .project.tall img { object-fit: contain; background: #000; }
   .project-body { padding: 22px 24px 26px; }
   .project-body h3 { font-size: 21px; margin-bottom: 6px; }
   .project-body h3 small { display: block; font-size: 13px; font-weight: 600; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
@@ -227,7 +228,7 @@
         <span class="tag">Cliff Villa · Infinity Pool · Tropical Modern</span>
       </div>
     </article>
-    <article class="project">
+    <article class="project tall">
       <img src="images/cliffhouse-real.jpg" alt="Cliff House — nhà consol vỏ titanium champagne trên vách đá bazan đen" loading="lazy">
       <div class="project-body">
         <h3><small>Nhà ở · Vách đá bazan</small>Cliff House</h3>
