@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Karst Cliff Villa — 3DGS Tour</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b0e0d;color:#f2ead9;font-family:Georgia,serif}
+header{padding:28px 20px 10px;text-align:center}h1{margin:0;font-size:clamp(28px,6vw,54px);letter-spacing:.04em}
+.sub{color:#c9a45c;letter-spacing:.22em;text-transform:uppercase;font-size:12px}
+.stage{position:relative;max-width:520px;margin:16px auto;aspect-ratio:9/16;overflow:hidden;border:1px solid #c9a45c55;border-radius:14px;background:#000}
+.stage img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease;transform-origin:50% 55%}
+.caption{position:absolute;left:0;right:0;bottom:0;padding:42px 18px 16px;background:linear-gradient(transparent,rgba(0,0,0,.82));text-align:center}
+.caption b{color:#e8c87a;letter-spacing:.18em;text-transform:uppercase;font-size:13px}
+.caption p{margin:6px 0 0;font-style:italic}
+.controls{max-width:760px;margin:0 auto;padding:0 16px;text-align:center}
+button,a.btn{background:#c9a45c;color:#14100a;border:0;border-radius:999px;padding:12px 26px;font:700 15px Georgia,serif;cursor:pointer;text-decoration:none;display:inline-block;margin:4px}
+button.ghost{background:transparent;color:#e8c87a;border:1px solid #c9a45c}
+input[type=range]{width:100%;accent-color:#c9a45c}
+.time{font-variant-numeric:tabular-nums;color:#cdbf9f}
+.acts{max-width:900px;margin:22px auto;padding:0 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.act{border:1px solid #ffffff22;border-radius:12px;padding:14px;cursor:pointer;background:#ffffff08}
+.act.active{border-color:#c9a45c;background:#c9a45c22}.act b{color:#e8c87a}.act small{display:block;color:#b9ac8d;margin:4px 0}
+.scroll-tour{height:360vh;position:relative}
+.scroll-sticky{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.scroll-sticky img{width:min(92vw,480px);aspect-ratio:9/16;object-fit:cover;border-radius:14px;border:1px solid #c9a45c55;transition:transform .3s linear}
+.scroll-cap{text-align:center;padding:14px 18px;max-width:640px}.scroll-cap b{color:#e8c87a;letter-spacing:.18em;text-transform:uppercase;font-size:13px}
+.scroll-cap p{font-style:italic;margin:6px 0}
+table{width:100%;border-collapse:collapse;margin:14px 0}th,td{border:1px solid #ffffff2a;padding:9px 11px;text-align:left;font-size:14px}th{color:#e8c87a}
+section{max-width:900px;margin:30px auto;padding:0 16px 40px}h2{color:#e8c87a}
+pre{background:#111713;border:1px solid #ffffff22;border-radius:12px;padding:16px;overflow:auto;font-size:13px;line-height:1.55;color:#d8e6d0}
+.note{border-left:3px solid #c9a45c;padding:10px 14px;background:#c9a45c14}
+</style></head><body>
+<header><div class="sub">Arch Tristan 3D Visual AI</div><h1>Karst Cliff Villa</h1>
+<p>Folded triangular roof · limestone cliff · triangular pool · circular firepit · golden dawn</p></header>
+
+<div class="stage"><img id="hero" src="images/karst-cliff-villa.jpg" onerror="this.onerror=null;this.src='final-snapshot.png'" alt="Karst Cliff Villa final snapshot — folded triangular metal roof villa on a karst cliff above a river gorge at dawn">
+<div class="caption"><b id="capAct">I · Arrival</b><p id="capLine">Dawn has not yet reached the gorge.</p></div></div>
+
+<div class="controls">
+<button id="play">▶ Tour Play</button>
+<button class="ghost" id="speed">Speed 60×</button>
+<a class="btn" href="https://photos.app.goo.gl/2cKW8i7fTA33srVy7" target="_blank" rel="noopener">▶ 5-Min Film on Google Photos</a>
+<input id="scrub" type="range" min="0" max="300" step="0.1" value="0" aria-label="Tour timeline">
+<div class="time"><span id="clock">0:00</span> / 5:00 · <span id="cam">EST slow push-in</span></div>
+</div>
+
+<div class="acts" id="acts"></div>
+
+<div class="scroll-tour" id="cabin-scroll" aria-label="Cabin Tour scroll chapters">
+<div class="scroll-sticky">
+<img id="scrollImg" src="images/karst-cliff-villa.jpg" onerror="this.onerror=null;this.src='final-snapshot.png'" alt="Karst Cliff Villa — scroll tour">
+<div class="scroll-cap"><b id="scrollAct">Cabin Tour · Scroll</b><p id="scrollLine">Scroll to tour the six acts.</p>
+<div class="time" id="scrollHint">Chosen script: Cabin Tour scroll + Tour Play</div></div>
+</div></div>
+
+<section><h2>3DGS Script — Video to Gaussian Splat HTML</h2>
+<p class="note"><strong>Honest status:</strong> AWS-approved <strong>Tier 1 synthetic 400-view proxy pipeline</strong>. This page plays the approved 5-minute film script as Cabin Tour scroll + Tour Play over the locked final snapshot. The navigable splat is <em>pending synthetic multi-view generation and training</em> — one flat snapshot / deterministic pan-zoom film does not contain true parallax, so no finished splat is claimed here yet. Synthetic views are a proxy, not a real-world capture.</p>
+<h3>Tier 1 — Synthetic 400-View Proxy Pipeline</h3>
+<pre># 0) DNA LOCK (English prompts, every view)
+# Folded triangular charcoal-zinc roof (#3A3D3F), limestone base (#CFC7B8),
+# black steel, 90% glass, warm interior ~2900K, golden dawn ~3200K,
+# triangular terrace pool + circular stone firepit at centre,
+# misty karst towers, river gorge. Reject views that warp the roof,
+# move pool/firepit, or change materials. No readable faces.
+
+# 1) SYNTHETIC VIEW RINGS — 400 views total
+# Ring A outer orbit   : 120 views, azimuth 360 deg / 3 deg, elev +8 deg
+# Ring B mid orbit     : 100 views, azimuth 360 deg / 3.6 deg, elev +18 deg
+# Ring C inner detail  :  80 views, azimuth -90..+90 deg, elev 0..+12 deg
+# Ring D roof / aerial :  60 views, azimuth 360 deg / 6 deg, elev +32 deg
+# Ring E terrace/interior proxy: 40 views, pool-firepit-glass details
+# Total = 120+100+80+60+40 = 400 views. Hold out 40 views (10%) for eval.
+# Fixed intrinsics per ring; hero view = final snapshot framing.
+
+# 2) POSES — transforms.json (nerfstudio format, no COLMAP guesswork)
+# Write known synthetic camera poses directly:
+# { "camera_model": "OPENCV", "fl_x": ..., "fl_y": ..., "cx": ..., "cy": ...,
+#   "w": ..., "h": ..., "frames": [ { "file_path": "views/ringA_000.png",
+#   "transform_matrix": [[...],[...],[...],[0,0,0,1]] }, ... ] }
+# Validate: 400 frames, no NaN, poses look at villa centre, scale in metres.
+
+# 3) TRAIN — nerfstudio splatfacto, 30k iterations (Colab L4 / free GPU)
+ns-train splatfacto --data karst/ --max-num-iterations 30000
+ns-export gaussian-splat --load-config outputs/karst/splatfacto/config.yml \
+  --output-dir export/
+# Do NOT resume a finished 30k run (it would train beyond 30k).
+
+# 4) COMPRESS — SOG, SH degree 2 (2SH)
+# splat-transform: PLY -&gt; SOG with spherical harmonics capped at degree 2
+# for the 25 MB web payload budget. Keep hero framing as default camera.
+
+# 5) PUBLISH — PlayCanvas SuperSplat HTML viewer
+# Orbit clamp around hero azimuth/elevation, Tour Play = 6-act camera path,
+# Cabin Tour scroll = chapter captions synced to the same acts.
+# Payload = SOG + viewer HTML/JS + poster image, measured on the live URL.</pre>
+<h3>Acceptance Gates (Tier 1 Synthetic Proxy)</h3>
+<table><tr><th>Gate</th><th>Threshold</th><th>Measured on</th></tr>
+<tr><td>Held-out PSNR</td><td>&ge; 27 dB</td><td>40 held-out synthetic views</td></tr>
+<tr><td>Held-out SSIM</td><td>&ge; 0.85</td><td>40 held-out synthetic views</td></tr>
+<tr><td>Silhouette IoU</td><td>&ge; 0.90</td><td>Hero + probe views vs DNA mask</td></tr>
+<tr><td>Web payload</td><td>&le; 25 MB</td><td>SOG (2SH) + SuperSplat viewer, live</td></tr>
+<tr><td>DNA consistency</td><td>6/6 acts</td><td>Roof, pool, firepit, glass, palette</td></tr></table>
+<p>Gates are calibrated for a synthetic proxy (lower than a real capture): passing them proves a coherent navigable proxy, not survey-grade geometry.</p>
+<p>Fallback if the synthetic views or training fail the gates: keep this Cabin Tour scroll + Tour Play page and the 5-minute film; never ship a smeared splat.</p>
+</section>
+
+<script>
+const ACTS=[
+ {n:"I · Arrival",s:0,e:44,cam:"EST slow push-in",line:"Dawn has not yet reached the gorge.",t:"scale(1.08) translate(0,0)"},
+ {n:"II · Approach / Roof Reveal",s:44,e:97,cam:"ORB pan to cantilever + terrace",line:"A folded plane of charcoal zinc lifts from the limestone.",t:"scale(1.28) translate(-4%,-3%)"},
+ {n:"III · Threshold / Material Edge",s:97,e:150,cam:"PAR glide to glass threshold",line:"Steel, stone and glass meet at a single quiet edge.",t:"scale(1.55) translate(3%,-6%)"},
+ {n:"IV · Interior Flow",s:150,e:212,cam:"DOLLY pan across living room",line:"Warm light, 2900 kelvin, holds the room against the mist.",t:"scale(1.9) translate(-6%,-10%)"},
+ {n:"V · Signature / Hero",s:212,e:256,cam:"RISE grand pull-back",line:"Roof, pool and firepit reunite above the river.",t:"scale(1.18) translate(0,2%)"},
+ {n:"VI · Coda",s:256,e:300,cam:"HERO settle to exact lock",line:"Dawn has not yet reached the gorge — and the house is waiting.",t:"scale(1.0) translate(0,0)"}
+];
+const $=id=>document.getElementById(id), actsEl=$("acts");
+ACTS.forEach((a,i)=>{const d=document.createElement("div");d.className="act";d.id="act"+i;
+ d.innerHTML="<b>"+a.n+"</b><small>"+fmt(a.s)+"–"+fmt(a.e)+" · "+a.cam+"</small>"+a.line;
+ d.onclick=()=>seek(a.s);actsEl.appendChild(d);});
+function fmt(s){return Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");}
+let t=0,playing=false,speed=60,last=null;
+function render(){const a=ACTS.find(x=>t>=x.s&&t<x.e)||ACTS[5];
+ $("hero").style.transform=a.t;$("capAct").textContent=a.n;$("capLine").textContent=a.line;
+ $("cam").textContent=a.cam;$("clock").textContent=fmt(t);$("scrub").value=t;
+ ACTS.forEach((x,i)=>$("act"+i).classList.toggle("active",x===a));}
+function seek(v){t=Math.min(300,Math.max(0,v));render();}
+function tick(ts){if(!playing)return;if(last===null)last=ts;
+ t+=(ts-last)/1000*speed;last=ts;if(t>=300){t=300;playing=false;$("play").textContent="▶ Tour Play";}
+ render();if(playing)requestAnimationFrame(tick);}
+$("play").onclick=()=>{if(t>=300)t=0;playing=!playing;last=null;
+ $("play").textContent=playing?"⏸ Pause":"▶ Tour Play";if(playing)requestAnimationFrame(tick);};
+$("speed").onclick=()=>{speed=speed===60?10:speed===10?1:60;$("speed").textContent="Speed "+speed+"×";};
+$("scrub").oninput=e=>seek(parseFloat(e.target.value));
+const scrollEl=$("cabin-scroll");
+function onScroll(){const r=scrollEl.getBoundingClientRect();
+ const total=scrollEl.offsetHeight-innerHeight;
+ const p=Math.min(1,Math.max(0,-r.top/Math.max(1,total)));
+ const idx=Math.min(5,Math.floor(p*6)), a=ACTS[idx];
+ $("scrollImg").style.transform=a.t;
+ $("scrollAct").textContent="Cabin Tour · "+a.n;
+ $("scrollLine").textContent=a.line;
+ $("scrollHint").textContent=a.cam+" · scroll "+Math.round(p*100)+"%";}
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+render();
+</script></body></html>
