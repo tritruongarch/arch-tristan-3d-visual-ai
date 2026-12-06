@@ -33,14 +33,13 @@ pre{background:#111713;border:1px solid #ffffff22;border-radius:12px;padding:16p
 <p>Folded triangular roof · limestone cliff · triangular pool · circular firepit · golden dawn</p></header>
 
 <div class="stage"><img id="hero" src="images/karst-cliff-villa.jpg" onerror="this.onerror=null;this.src='final-snapshot.png'" alt="Karst Cliff Villa final snapshot — folded triangular metal roof villa on a karst cliff above a river gorge at dawn">
-<div class="caption"><b id="capAct">I · Arrival</b><p id="capLine">Dawn has not yet reached the gorge.</p></div></div>
+<div class="caption"><b id="capAct">I · Interior</b><p id="capLine">Warm light, 2900 kelvin, holds the room against the mist.</p></div></div>
 
 <div class="controls">
 <button id="play">▶ Tour Play</button>
 <button class="ghost" id="speed">Speed 60×</button>
-<a class="btn" href="https://photos.app.goo.gl/2cKW8i7fTA33srVy7" target="_blank" rel="noopener">▶ 5-Min Film on Google Photos</a>
-<input id="scrub" type="range" min="0" max="300" step="0.1" value="0" aria-label="Tour timeline">
-<div class="time"><span id="clock">0:00</span> / 5:00 · <span id="cam">EST slow push-in</span></div>
+<input id="scrub" type="range" min="0" max="240" step="0.1" value="0" aria-label="Tour timeline">
+<div class="time"><span id="clock">0:00</span> / 4:00 · <span id="cam">DOLLY pan across living room</span></div>
 </div>
 
 <div class="acts" id="acts"></div>
@@ -48,12 +47,12 @@ pre{background:#111713;border:1px solid #ffffff22;border-radius:12px;padding:16p
 <div class="scroll-tour" id="cabin-scroll" aria-label="Cabin Tour scroll chapters">
 <div class="scroll-sticky">
 <img id="scrollImg" src="images/karst-cliff-villa.jpg" onerror="this.onerror=null;this.src='final-snapshot.png'" alt="Karst Cliff Villa — scroll tour">
-<div class="scroll-cap"><b id="scrollAct">Cabin Tour · Scroll</b><p id="scrollLine">Scroll to tour the six acts.</p>
+<div class="scroll-cap"><b id="scrollAct">Cabin Tour · Scroll</b><p id="scrollLine">Scroll to tour the four acts, inside to outside.</p>
 <div class="time" id="scrollHint">Chosen script: Cabin Tour scroll + Tour Play</div></div>
 </div></div>
 
 <section><h2>3DGS Script — Video to Gaussian Splat HTML</h2>
-<p class="note"><strong>Honest status:</strong> AWS-approved <strong>Tier 1 synthetic 400-view proxy pipeline</strong>. This page plays the approved 5-minute film script as Cabin Tour scroll + Tour Play over the locked final snapshot. The navigable splat is <em>pending synthetic multi-view generation and training</em> — one flat snapshot / deterministic pan-zoom film does not contain true parallax, so no finished splat is claimed here yet. Synthetic views are a proxy, not a real-world capture.</p>
+<p class="note"><strong>Honest status:</strong> AWS-approved <strong>Tier 1 synthetic 400-view proxy pipeline</strong>. This page plays the approved 4-minute inside-to-outside film script (Interior → Threshold → Terrace → Gorge Hero) as Cabin Tour scroll + Tour Play over the locked final snapshot. The navigable splat is <em>pending synthetic multi-view generation and training</em> — one flat snapshot / deterministic pan-zoom film does not contain true parallax, so no finished splat is claimed here yet. Synthetic views are a proxy, not a real-world capture.</p>
 <h3>Tier 1 — Synthetic 400-View Proxy Pipeline</h3>
 <pre># 0) DNA LOCK (English prompts, every view)
 # Folded triangular charcoal-zinc roof (#3A3D3F), limestone base (#CFC7B8),
@@ -89,7 +88,7 @@ ns-export gaussian-splat --load-config outputs/karst/splatfacto/config.yml \
 # for the 25 MB web payload budget. Keep hero framing as default camera.
 
 # 5) PUBLISH — PlayCanvas SuperSplat HTML viewer
-# Orbit clamp around hero azimuth/elevation, Tour Play = 6-act camera path,
+# Orbit clamp around hero azimuth/elevation, Tour Play = 4-act inside-to-outside camera path (0:00 Interior, 1:00 Threshold, 2:00 Terrace, 3:00 Gorge Hero, 4:00 lock),
 # Cabin Tour scroll = chapter captions synced to the same acts.
 # Payload = SOG + viewer HTML/JS + poster image, measured on the live URL.</pre>
 <h3>Acceptance Gates (Tier 1 Synthetic Proxy)</h3>
@@ -98,19 +97,17 @@ ns-export gaussian-splat --load-config outputs/karst/splatfacto/config.yml \
 <tr><td>Held-out SSIM</td><td>&ge; 0.85</td><td>40 held-out synthetic views</td></tr>
 <tr><td>Silhouette IoU</td><td>&ge; 0.90</td><td>Hero + probe views vs DNA mask</td></tr>
 <tr><td>Web payload</td><td>&le; 25 MB</td><td>SOG (2SH) + SuperSplat viewer, live</td></tr>
-<tr><td>DNA consistency</td><td>6/6 acts</td><td>Roof, pool, firepit, glass, palette</td></tr></table>
+<tr><td>DNA consistency</td><td>4/4 acts</td><td>Roof, pool, firepit, glass, palette</td></tr></table>
 <p>Gates are calibrated for a synthetic proxy (lower than a real capture): passing them proves a coherent navigable proxy, not survey-grade geometry.</p>
-<p>Fallback if the synthetic views or training fail the gates: keep this Cabin Tour scroll + Tour Play page and the 5-minute film; never ship a smeared splat.</p>
+<p>Fallback if the synthetic views or training fail the gates: keep this Cabin Tour scroll + Tour Play page; never ship a smeared splat.</p>
 </section>
 
 <script>
 const ACTS=[
- {n:"I · Arrival",s:0,e:44,cam:"EST slow push-in",line:"Dawn has not yet reached the gorge.",t:"scale(1.08) translate(0,0)"},
- {n:"II · Approach / Roof Reveal",s:44,e:97,cam:"ORB pan to cantilever + terrace",line:"A folded plane of charcoal zinc lifts from the limestone.",t:"scale(1.28) translate(-4%,-3%)"},
- {n:"III · Threshold / Material Edge",s:97,e:150,cam:"PAR glide to glass threshold",line:"Steel, stone and glass meet at a single quiet edge.",t:"scale(1.55) translate(3%,-6%)"},
- {n:"IV · Interior Flow",s:150,e:212,cam:"DOLLY pan across living room",line:"Warm light, 2900 kelvin, holds the room against the mist.",t:"scale(1.9) translate(-6%,-10%)"},
- {n:"V · Signature / Hero",s:212,e:256,cam:"RISE grand pull-back",line:"Roof, pool and firepit reunite above the river.",t:"scale(1.18) translate(0,2%)"},
- {n:"VI · Coda",s:256,e:300,cam:"HERO settle to exact lock",line:"Dawn has not yet reached the gorge — and the house is waiting.",t:"scale(1.0) translate(0,0)"}
+ {n:"I · Interior",s:0,e:60,cam:"DOLLY pan across living room",line:"Warm light, 2900 kelvin, holds the room against the mist.",t:"scale(1.9) translate(-6%,-10%)"},
+ {n:"II · Threshold",s:60,e:120,cam:"PAR glide through glass threshold",line:"Steel, stone and glass meet at a single quiet edge.",t:"scale(1.55) translate(3%,-6%)"},
+ {n:"III · Terrace",s:120,e:180,cam:"ORB pan across terrace, pool + firepit",line:"The triangular pool holds fire at its centre.",t:"scale(1.32) translate(-3%,2%)"},
+ {n:"IV · Gorge Hero",s:180,e:240,cam:"RISE grand pull-back to hero lock",line:"Roof, pool and firepit reunite above the gorge — dawn reaches the house.",t:"scale(1.0) translate(0,0)"}
 ];
 const $=id=>document.getElementById(id), actsEl=$("acts");
 ACTS.forEach((a,i)=>{const d=document.createElement("div");d.className="act";d.id="act"+i;
@@ -118,15 +115,15 @@ ACTS.forEach((a,i)=>{const d=document.createElement("div");d.className="act";d.i
  d.onclick=()=>seek(a.s);actsEl.appendChild(d);});
 function fmt(s){return Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");}
 let t=0,playing=false,speed=60,last=null;
-function render(){const a=ACTS.find(x=>t>=x.s&&t<x.e)||ACTS[5];
+function render(){const a=ACTS.find(x=>t>=x.s&&t<x.e)||ACTS[3];
  $("hero").style.transform=a.t;$("capAct").textContent=a.n;$("capLine").textContent=a.line;
  $("cam").textContent=a.cam;$("clock").textContent=fmt(t);$("scrub").value=t;
  ACTS.forEach((x,i)=>$("act"+i).classList.toggle("active",x===a));}
-function seek(v){t=Math.min(300,Math.max(0,v));render();}
+function seek(v){t=Math.min(240,Math.max(0,v));render();}
 function tick(ts){if(!playing)return;if(last===null)last=ts;
- t+=(ts-last)/1000*speed;last=ts;if(t>=300){t=300;playing=false;$("play").textContent="▶ Tour Play";}
+ t+=(ts-last)/1000*speed;last=ts;if(t>=240){t=240;playing=false;$("play").textContent="▶ Tour Play";}
  render();if(playing)requestAnimationFrame(tick);}
-$("play").onclick=()=>{if(t>=300)t=0;playing=!playing;last=null;
+$("play").onclick=()=>{if(t>=240)t=0;playing=!playing;last=null;
  $("play").textContent=playing?"⏸ Pause":"▶ Tour Play";if(playing)requestAnimationFrame(tick);};
 $("speed").onclick=()=>{speed=speed===60?10:speed===10?1:60;$("speed").textContent="Speed "+speed+"×";};
 $("scrub").oninput=e=>seek(parseFloat(e.target.value));
@@ -134,7 +131,7 @@ const scrollEl=$("cabin-scroll");
 function onScroll(){const r=scrollEl.getBoundingClientRect();
  const total=scrollEl.offsetHeight-innerHeight;
  const p=Math.min(1,Math.max(0,-r.top/Math.max(1,total)));
- const idx=Math.min(5,Math.floor(p*6)), a=ACTS[idx];
+ const idx=Math.min(3,Math.floor(p*4)), a=ACTS[idx];
  $("scrollImg").style.transform=a.t;
  $("scrollAct").textContent="Cabin Tour · "+a.n;
  $("scrollLine").textContent=a.line;
