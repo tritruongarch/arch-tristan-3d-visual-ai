@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cosmic Glass Tower — 3DGS Environment · Tour Play</title>
+<meta name="description" content="Three.js DNA-proxy 3DGS environment for the Cosmic Glass Tower: stacked warm glass slabs above a golden cloud sea, blue vortex and Earth, cliff figure, orbit and a 3-minute Tour Play.">
+<style>
+:root{--ink:#f4f7ff;--muted:#b9c6e4;--amber:#ffb45e;--cyan:#6fd8ff;--panel:rgba(8,14,32,.62);--line:rgba(160,195,255,.28)}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#050a1c;color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+#stage{position:fixed;inset:0}#stage canvas{display:block;width:100%;height:100%;touch-action:none}
+.ui{position:fixed;z-index:5}
+#head{top:calc(14px + env(safe-area-inset-top));left:16px;max-width:min(520px,86vw);pointer-events:none;text-shadow:0 2px 18px rgba(0,0,0,.65)}
+#head .kicker{letter-spacing:.22em;font-size:11px;color:var(--cyan);font-weight:700}
+#head h1{margin:4px 0 4px;font-size:clamp(24px,4.6vw,44px);line-height:1.02;font-weight:800}
+#head p{margin:0;color:var(--muted);font-size:clamp(12px,1.6vw,15px);line-height:1.45}
+#dna{top:calc(14px + env(safe-area-inset-top));right:16px;width:152px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px;backdrop-filter:blur(10px)}
+#dna img{width:100%;height:238px;object-fit:cover;object-position:center 38%;border-radius:9px;display:block}
+#dna figcaption{font-size:11px;color:var(--muted);line-height:1.4;margin-top:7px}
+#dna b{color:var(--amber)}
+#caption{background:rgba(5,10,28,.38);border-radius:14px;padding:8px 14px;left:50%;transform:translateX(-50%);bottom:calc(118px + env(safe-area-inset-bottom));width:min(680px,92vw);text-align:center;pointer-events:none;text-shadow:0 2px 16px rgba(0,0,0,.8)}
+#caption .act{letter-spacing:.2em;font-size:11px;color:var(--cyan);font-weight:700}
+#caption .line{font-size:clamp(19px,3.4vw,32px);font-weight:750;margin-top:3px}
+#bar{left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));width:min(860px,96vw);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px 12px;backdrop-filter:blur(12px)}
+#acts{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+#acts button{flex:1 1 18%;min-height:38px}
+button{background:rgba(24,40,78,.85);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit;font-size:13px;font-weight:650;cursor:pointer;min-height:44px}
+button:hover{border-color:var(--amber)}button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+button[aria-current="true"]{background:rgba(255,180,94,.22);border-color:var(--amber)}
+#play{background:linear-gradient(135deg,#ff9d45,#ffc46b);color:#241300;border:0;min-width:132px}
+#row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#clock{font-variant-numeric:tabular-nums;font-weight:700;min-width:92px;text-align:center}
+#scrub{flex:1 1 180px;accent-color:var(--amber);height:32px}
+#hint{position:fixed;left:16px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:4;color:var(--muted);font-size:12px;text-shadow:0 1px 10px #000;max-width:188px;line-height:1.45}
+#status{position:fixed;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:4;color:var(--muted);font-size:12px;text-align:right;text-shadow:0 1px 10px #000;max-width:188px;line-height:1.45}
+@media(max-width:1250px){#hint,#status{display:none}}
+@media(max-width:900px){#dna{display:none}#caption{bottom:calc(356px + env(safe-area-inset-bottom))}#head{max-width:92vw}#head p{display:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main id="stage" aria-label="Cosmic Glass Tower interactive 3D environment"></main>
+
+<header class="ui" id="head">
+  <div class="kicker">COSMIC GLASS TOWER · 3DGS ENVIRONMENT</div>
+  <h1>The House the Clouds Keep</h1>
+  <p>Stacked warm glass slabs above a golden cloud sea. Blue vortex, Earth, sunrise and one seated figure on the cliff — DNA-locked proxy scene, ready for the trained splat.</p>
+</header>
+
+<figure class="ui" id="dna">
+  <img src="images/cosmic-glass-tower.jpg" alt="DNA reference frame: stacked glass tower above golden clouds under a blue vortex with Earth" width="1200" height="2133">
+  <figcaption><b>DNA lock.</b> Reference frame for every act. This page is a Three.js proxy staging; the navigable trained SOG splat is still pending.</figcaption>
+</figure>
+
+<div class="ui" id="caption" aria-live="polite">
+  <div class="act" id="capAct">ACT I · ARRIVAL · 0:00–0:36</div>
+  <div class="line" id="capLine">The house the clouds keep.</div>
+</div>
+
+<div id="hint">Drag to orbit · scroll or pinch to zoom · right-drag to pan. Tour Play takes the camera.</div>
+<div id="status">Three.js proxy · splat points + glass-slab massing<br>Trained SOG payload pending</div>
+
+<nav class="ui" id="bar" aria-label="Tour controls">
+  <div id="acts"></div>
+  <div id="row">
+    <button id="play" type="button" aria-pressed="false">▶ Tour Play 3:00</button>
+    <button id="restart" type="button">Restart</button>
+    <span id="clock">0:00 / 3:00</span>
+    <input id="scrub" type="range" min="0" max="180" step="0.1" value="0" aria-label="Tour timeline">
+    <button id="speed" type="button">Speed 1×</button>
+    <button id="cc" type="button" aria-pressed="true">CC</button>
+    <button id="reset" type="button">Reset View</button>
+    <button id="full" type="button">⛶ Full</button>
+  </div>
+</nav>
+
+<script src="assets/three.min.js"></script>
+<script>
+(function(){
+"use strict";
+var stage=document.getElementById("stage");
+var renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:"high-performance"});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+renderer.setSize(innerWidth,innerHeight);
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.12;
+stage.appendChild(renderer.domElement);
+
+var scene=new THREE.Scene();
+scene.fog=new THREE.FogExp2(0x0a1838,0.011);
+var camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,0.1,300);
+var HERO_POS=new THREE.Vector3(0.6,3.6,19.5), HERO_TGT=new THREE.Vector3(0.2,3.4,0);
+camera.position.copy(HERO_POS);
+
+var controls=new THREE.OrbitControls(camera,renderer.domElement);
+controls.target.copy(HERO_TGT);
+controls.enableDamping=true;controls.dampingFactor=0.06;
+controls.minDistance=6;controls.maxDistance=34;
+controls.minPolarAngle=0.35;controls.maxPolarAngle=1.72;
+controls.minAzimuthAngle=-1.15;controls.maxAzimuthAngle=1.15;
+controls.update();
+
+/* ---------- sky dome ---------- */
+var sky=new THREE.Mesh(
+  new THREE.SphereGeometry(140,32,20),
+  new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,
+    vertexShader:"varying vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}",
+    fragmentShader:"varying vec3 vP;void main(){float h=normalize(vP).y*0.5+0.5;vec3 top=vec3(0.012,0.05,0.16);vec3 mid=vec3(0.05,0.16,0.38);vec3 low=vec3(0.98,0.55,0.22);vec3 c=mix(low,mid,smoothstep(0.18,0.52,h));c=mix(c,top,smoothstep(0.52,0.92,h));gl_FragColor=vec4(c,1.0);}"}));
+scene.add(sky);
+
+/* ---------- lights ---------- */
+scene.add(new THREE.AmbientLight(0x8fb6ff,0.85));
+var sun=new THREE.DirectionalLight(0xffb45e,2.6);sun.position.set(-18,4,6);scene.add(sun);
+var towerLight=new THREE.PointLight(0xff9d45,95,30,1.9);towerLight.position.set(-1.2,4.2,2.5);scene.add(towerLight);
+var earthLight=new THREE.PointLight(0x5fc9ff,110,40,1.9);earthLight.position.set(1.5,12.5,2);scene.add(earthLight);
+
+/* ---------- helpers ---------- */
+function seeded(seed){var s=seed;return function(){s=(s*16807)%2147483647;return (s-1)/2147483646;};}
+var rnd=seeded(20261206);
+function glowTexture(inner,outer){
+  var c=document.createElement("canvas");c.width=c.height=256;var g=c.getContext("2d");
+  var gr=g.createRadialGradient(128,128,0,128,128,128);
+  gr.addColorStop(0,inner);gr.addColorStop(0.35,outer);gr.addColorStop(1,"rgba(0,0,0,0)");
+  g.fillStyle=gr;g.fillRect(0,0,256,256);
+  var t=new THREE.CanvasTexture(c);return t;
+}
+function addGlow(x,y,z,scale,inner,outer,opacity){
+  var m=new THREE.SpriteMaterial({map:glowTexture(inner,outer),transparent:true,opacity:opacity,depthWrite:false,blending:THREE.AdditiveBlending,fog:false});
+  var s=new THREE.Sprite(m);s.position.set(x,y,z);s.scale.set(scale,scale,1);scene.add(s);return s;
+}
+addGlow(-13,0.6,-10,17,"rgba(255,240,205,1)","rgba(255,150,55,.55)",0.95); /* sunrise, left */
+addGlow(5.4,8.9,-7.6,7,"rgba(190,240,255,.9)","rgba(40,140,255,.45)",0.45); /* Earth halo */
+addGlow(-1.2,4.0,-1.5,13,"rgba(255,190,110,.8)","rgba(255,120,40,.32)",0.55); /* tower warmth */
+
+/* ---------- stars ---------- */
+(function(){
+  var n=900,pos=new Float32Array(n*3);
+  for(var i=0;i<n;i++){var a=rnd()*Math.PI*2,e=Math.acos(rnd()*1.15-0.15),r=105;
+    pos[i*3]=r*Math.sin(e)*Math.cos(a);pos[i*3+1]=r*Math.cos(e)+8;pos[i*3+2]=-Math.abs(r*Math.sin(e)*Math.sin(a))-12;}
+  var geo=new THREE.BufferGeometry();geo.setAttribute("position",new THREE.BufferAttribute(pos,3));
+  scene.add(new THREE.Points(geo,new THREE.PointsMaterial({color:0xcfe6ff,size:0.55,transparent:true,opacity:0.8,fog:false,depthWrite:false})));
+})();
+
+/* ---------- Earth + blue vortex (upper right) ---------- */
+var earthGroup=new THREE.Group();earthGroup.position.set(5.4,8.9,-6);scene.add(earthGroup);
+(function(){
+  var c=document.createElement("canvas");c.width=1024;c.height=512;var g=c.getContext("2d");
+  var gr=g.createLinearGradient(0,0,0,512);gr.addColorStop(0,"#7fd0ff");gr.addColorStop(.5,"#1166bb");gr.addColorStop(1,"#0a3f88");
+  g.fillStyle=gr;g.fillRect(0,0,1024,512);
+  var r2=seeded(77);
+  var lands=["#3f9e57","#77b255","#c9a86a","#2e7d4f"];
+  for(var i=0;i<46;i++){g.fillStyle=lands[i%4];g.beginPath();
+    var x=r2()*1024,y=90+r2()*330;
+    g.ellipse(x,y,26+r2()*95,14+r2()*48,r2()*3.2,0,6.3);g.fill();}
+  g.fillStyle="rgba(255,255,255,.92)";g.fillRect(0,0,1024,34);g.fillRect(0,478,1024,34);
+  g.strokeStyle="rgba(255,255,255,.55)";g.lineWidth=7;
+  for(var j=0;j<38;j++){g.beginPath();var y2=r2()*512;g.moveTo(r2()*500,y2);
+    g.bezierCurveTo(300+r2()*300,y2-26+r2()*52,600+r2()*300,y2-26+r2()*52,1024,y2);g.stroke();}
+  var tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;
+  var earth=new THREE.Mesh(new THREE.SphereGeometry(1.65,56,40),
+    new THREE.MeshStandardMaterial({map:tex,emissive:0x1b5fa8,emissiveIntensity:0.42,roughness:0.55}));
+  earth.name="earth";earthGroup.add(earth);
+  var atmo=new THREE.Mesh(new THREE.SphereGeometry(1.78,48,32),
+    new THREE.MeshBasicMaterial({color:0x6fd8ff,transparent:true,opacity:0.16,side:THREE.BackSide,depthWrite:false,fog:false}));
+  earthGroup.add(atmo);
+})();
+var vortex=new THREE.Group();vortex.position.copy(earthGroup.position);scene.add(vortex);
+(function(){
+  var n=3200,pos=new Float32Array(n*3),col=new Float32Array(n*3);
+  var palette=[new THREE.Color(0x9fe8ff),new THREE.Color(0x2f9dff),new THREE.Color(0xeaf7ff),new THREE.Color(0x1450b8)];
+  for(var i=0;i<n;i++){
+    var arm=i%3,t=Math.pow(rnd(),0.72),ang=arm*2.094+t*7.4+(rnd()-0.5)*0.55,rad=2.05+t*4.6;
+    pos[i*3]=Math.cos(ang)*rad;pos[i*3+1]=Math.sin(ang)*rad*0.94;pos[i*3+2]=(rnd()-0.5)*(0.5+t*1.5)-0.4;
+    var cc=palette[Math.floor(rnd()*4)];col[i*3]=cc.r;col[i*3+1]=cc.g;col[i*3+2]=cc.b;
+  }
+  var geo=new THREE.BufferGeometry();
+  geo.setAttribute("position",new THREE.BufferAttribute(pos,3));
+  geo.setAttribute("color",new THREE.BufferAttribute(col,3));
+  var pts=new THREE.Points(geo,new THREE.PointsMaterial({size:0.16,vertexColors:true,transparent:true,opacity:0.9,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));
+  vortex.add(pts);
+  [2.6,3.7,4.9,6.1].forEach(function(rad,k){
+    var ring=new THREE.Mesh(new THREE.TorusGeometry(rad,0.035+k*0.012,8,140),
+      new THREE.MeshBasicMaterial({color:k%2?0x2f9dff:0x9fe8ff,transparent:true,opacity:0.34-k*0.05,depthWrite:false,fog:false}));
+    ring.rotation.z=k*0.22;vortex.add(ring);
+  });
+  vortex.rotation.z=-0.18;
+})();
+
+/* ---------- stacked offset glass slabs ---------- */
+var tower=new THREE.Group();tower.position.set(-1.4,0,0);scene.add(tower);
+var glassMat=new THREE.MeshPhysicalMaterial({color:0xbfe4ff,transparent:true,opacity:0.22,roughness:0.08,metalness:0.05,emissive:0xff9d45,emissiveIntensity:0.14,depthWrite:false,side:THREE.DoubleSide});
+var coreMat=new THREE.MeshStandardMaterial({color:0xffb45e,emissive:0xff8f2e,emissiveIntensity:0.85,transparent:true,opacity:0.5,roughness:0.4});
+var slabMat=new THREE.MeshStandardMaterial({color:0x2a2118,roughness:0.65,metalness:0.25});
+var edgeMat=new THREE.LineBasicMaterial({color:0xffc46b,transparent:true,opacity:0.95});
+var stripMat=new THREE.MeshBasicMaterial({color:0xffe2ae,fog:false});
+/* w,h,d, x,y,z, rotY — warm rooms stacked on light, offsets alternate like the DNA frame */
+var slabs=[
+ [4.6,1.15,3.4, 0.0,0.4,0.0, 0.03],[5.4,1.2,3.8, 0.55,1.55,0.1,-0.04],
+ [4.2,1.15,3.2,-0.65,2.7,-0.1, 0.05],[6.0,1.25,4.0, 0.35,3.9,0.0,-0.03],
+ [4.8,1.2,3.5,-0.45,5.1,0.12, 0.04],[5.6,1.2,3.9, 0.6,6.3,-0.08,-0.05],
+ [3.9,1.1,3.1,-0.25,7.45,0.05, 0.03],[4.4,1.05,3.3, 0.3,8.55,0.0,-0.02]
+];
+slabs.forEach(function(s){
+  var g=new THREE.Group();g.position.set(s[3],s[4],s[5]);g.rotation.y=s[6];
+  var glass=new THREE.Mesh(new THREE.BoxGeometry(s[0],s[1],s[2]),glassMat);glass.renderOrder=4;g.add(glass);
+  var core=new THREE.Mesh(new THREE.BoxGeometry(s[0]*0.86,s[1]*0.62,s[2]*0.82),coreMat);core.renderOrder=2;g.add(core);
+  var floor=new THREE.Mesh(new THREE.BoxGeometry(s[0]*1.03,0.13,s[2]*1.03),slabMat);
+  floor.position.y=-s[1]/2-0.05;g.add(floor);
+  var roof=new THREE.Mesh(new THREE.BoxGeometry(s[0]*1.02,0.09,s[2]*1.02),slabMat);
+  roof.position.y=s[1]/2+0.04;g.add(roof);
+  g.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(s[0],s[1],s[2])),edgeMat));
+  [-0.28,0.3].forEach(function(fy){
+    var strip=new THREE.Mesh(new THREE.BoxGeometry(s[0]*0.9,0.045,0.045),stripMat);
+    strip.position.set(0,s[1]*fy,s[2]/2+0.03);g.add(strip);
+  });
+  for(var m=-1;m<=1;m++){
+    var mull=new THREE.Mesh(new THREE.BoxGeometry(0.05,s[1],0.05),slabMat);
+    mull.position.set(m*s[0]/3.4,0,s[2]/2+0.01);g.add(mull);
+  }
+  tower.add(g);
+});
+/* faint vertical light spine */
+var spine=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,9.6,8),
+  new THREE.MeshBasicMaterial({color:0xffd9a0,transparent:true,opacity:0.55,fog:false}));
+spine.position.set(0,4.5,-1.2);tower.add(spine);
+
+/* ---------- golden cloud sea ---------- */
+var cloudGroup=new THREE.Group();scene.add(cloudGroup);
+(function(){
+  var count=650;
+  var geo=new THREE.SphereGeometry(1,14,10);
+  var mat=new THREE.MeshStandardMaterial({roughness:1,metalness:0,emissive:0xcc6a1e,emissiveIntensity:0.16,transparent:true,opacity:0.97});
+  var inst=new THREE.InstancedMesh(geo,mat,count);
+  var dummy=new THREE.Object3D(),col=new THREE.Color();
+  var warm=[0xffe3b0,0xffc98a,0xffab63,0xfff3d9,0xf7d9b8,0xd9e6ff];
+  for(var i=0;i<count;i++){
+    var a=rnd()*Math.PI*2,rad=2.5+Math.pow(rnd(),0.7)*26;
+    dummy.position.set(Math.cos(a)*rad-1,-3.5+rnd()*1.4-(rad>16?1.2:0),Math.sin(a)*rad*0.62-5.5);
+    var sc=0.65+rnd()*1.9;
+    dummy.scale.set(sc*(1.2+rnd()*0.8),sc*0.55,sc);
+    dummy.rotation.y=rnd()*Math.PI;
+    dummy.updateMatrix();inst.setMatrixAt(i,dummy.matrix);
+    col.setHex(warm[Math.floor(rnd()*warm.length)]);inst.setColorAt(i,col);
+  }
+  inst.instanceMatrix.needsUpdate=true;if(inst.instanceColor)inst.instanceColor.needsUpdate=true;
+  cloudGroup.add(inst);
+  /* high wisps around the slabs and vortex */
+  var wisp=new THREE.InstancedMesh(geo,new THREE.MeshStandardMaterial({color:0xbcd9ff,emissive:0x2f6fb8,emissiveIntensity:0.35,roughness:1,transparent:true,opacity:0.12}),42);
+  for(var j=0;j<42;j++){
+    dummy.position.set(-16+rnd()*32,4.5+rnd()*10,-13+rnd()*5);
+    var s2=0.9+rnd()*2.1;dummy.scale.set(s2*1.8,s2*0.36,s2);dummy.rotation.y=rnd()*Math.PI;
+    dummy.updateMatrix();wisp.setMatrixAt(j,dummy.matrix);
+  }
+  wisp.instanceMatrix.needsUpdate=true;cloudGroup.add(wisp);
+})();
+
+/* ---------- cliff + seated figure (lower right) ---------- */
+var cliff=new THREE.Group();cliff.position.set(7.4,0.55,3.2);scene.add(cliff);
+(function(){
+  var geo=new THREE.CylinderGeometry(1.85,0.55,7.5,11,7);
+  var p=geo.attributes.position;
+  for(var i=0;i<p.count;i++){
+    var y=p.getY(i);
+    if(y<3.6){p.setX(i,p.getX(i)+(rnd()-0.5)*0.42);p.setZ(i,p.getZ(i)+(rnd()-0.5)*0.42);}
+  }
+  geo.computeVertexNormals();
+  var rock=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:0x3a3129,roughness:0.95,flatShading:true}));
+  rock.position.y=-3.4;cliff.add(rock);
+  var top=new THREE.Mesh(new THREE.CylinderGeometry(1.95,1.8,0.32,11),
+    new THREE.MeshStandardMaterial({color:0x55483a,roughness:0.9,flatShading:true}));
+  top.position.y=0.42;cliff.add(top);
+  var dark=new THREE.MeshBasicMaterial({color:0x0a0d16});
+  var fig=new THREE.Group();fig.position.set(-0.55,0.58,0.55);fig.rotation.y=-0.5;
+  var torso=new THREE.Mesh(new THREE.CapsuleGeometry(0.17,0.42,4,10),dark);
+  torso.position.y=0.52;torso.rotation.x=0.14;fig.add(torso);
+  var head=new THREE.Mesh(new THREE.SphereGeometry(0.16,16,12),dark);head.position.set(0,1.02,0.05);fig.add(head);
+  [-0.13,0.13].forEach(function(off){
+    var thigh=new THREE.Mesh(new THREE.CapsuleGeometry(0.085,0.4,4,8),dark);
+    thigh.position.set(off,0.16,0.34);thigh.rotation.x=Math.PI/2.15;fig.add(thigh);
+    var shin=new THREE.Mesh(new THREE.CapsuleGeometry(0.07,0.42,4,8),dark);
+    shin.position.set(off,-0.22,0.58);fig.add(shin);
+    var arm=new THREE.Mesh(new THREE.CapsuleGeometry(0.06,0.42,4,8),dark);
+    arm.position.set(off*2.1,0.45,0.1);arm.rotation.z=off>0?-0.28:0.28;fig.add(arm);
+  });
+  cliff.add(fig);
+})();
+
+/* ---------- splat-proxy points (staging for the trained 3DGS payload) ---------- */
+(function(){
+  var n=5200,pos=new Float32Array(n*3),col=new Float32Array(n*3);
+  var palette=[new THREE.Color(0xffc46b),new THREE.Color(0x6fd8ff),new THREE.Color(0xffe9c4),new THREE.Color(0x9fc4ff)];
+  for(var i=0;i<n;i++){
+    var kind=rnd();
+    if(kind<0.45){pos[i*3]=-1.4+(rnd()-0.5)*7.5;pos[i*3+1]=rnd()*9.4-0.4;pos[i*3+2]=(rnd()-0.5)*5.5;}
+    else if(kind<0.8){var a=rnd()*Math.PI*2,rad=3+rnd()*22;
+      pos[i*3]=Math.cos(a)*rad-1;pos[i*3+1]=-2.6+rnd()*1.6;pos[i*3+2]=Math.sin(a)*rad*0.7-3;}
+    else{var a2=rnd()*Math.PI*2,rad2=2.2+rnd()*4.6;
+      pos[i*3]=5.4+Math.cos(a2)*rad2;pos[i*3+1]=8.9+Math.sin(a2)*rad2*0.94;pos[i*3+2]=-6+(rnd()-0.5)*1.6;}
+    var cc=palette[Math.floor(rnd()*4)];col[i*3]=cc.r;col[i*3+1]=cc.g;col[i*3+2]=cc.b;
+  }
+  var geo=new THREE.BufferGeometry();
+  geo.setAttribute("position",new THREE.BufferAttribute(pos,3));
+  geo.setAttribute("color",new THREE.BufferAttribute(col,3));
+  var pts=new THREE.Points(geo,new THREE.PointsMaterial({size:0.085,vertexColors:true,transparent:true,opacity:0.75,depthWrite:false,blending:THREE.AdditiveBlending}));
+  pts.name="splatProxy";scene.add(pts);
+})();
+
+/* ---------- Tour Play: 180 s, five acts (AWS script) ---------- */
+var ACTS=[
+ {t:0,  name:"ACT I · ARRIVAL",      span:"0:00–0:36", line:"The house the clouds keep."},
+ {t:36, name:"ACT II · THE VORTEX",  span:"0:36–1:12", line:"Earth, held in a turning sky."},
+ {t:72, name:"ACT III · GLASS SLABS",span:"1:12–1:48", line:"Warm rooms stacked on light."},
+ {t:108,name:"ACT IV · THE CLOUD SEA",span:"1:48–2:24",line:"One figure. One cliff. Dawn."},
+ {t:144,name:"ACT V · HERO LOCK",    span:"2:24–3:00", line:"THE HOUSE THE CLOUDS KEEP"}
+];
+var KEYS=[
+ {t:0,  p:[0.6,3.6,19.5],  g:[0.2,3.4,0]},
+ {t:36, p:[-3.4,4.6,12.5], g:[-1.2,4.2,0]},
+ {t:72, p:[2.6,7.6,11.5],  g:[5.6,8.8,-4.5]},
+ {t:108,p:[-8.6,5.4,9.5],  g:[-1.2,4.4,0]},
+ {t:144,p:[4.6,1.4,13.5],  g:[5.4,0.2,1.6]},
+ {t:180,p:[0.6,3.6,19.5],  g:[0.2,3.4,0]}
+];
+function smooth(x){return x*x*(3-2*x);}
+function camAt(t){
+  var a=KEYS[0],b=KEYS[KEYS.length-1];
+  for(var i=0;i<KEYS.length-1;i++){if(t>=KEYS[i].t&&t<=KEYS[i+1].t){a=KEYS[i];b=KEYS[i+1];break;}}
+  var f=smooth(Math.min(1,Math.max(0,(t-a.t)/(b.t-a.t))));
+  var gx=a.g[0]+(b.g[0]-a.g[0])*f, gy=a.g[1]+(b.g[1]-a.g[1])*f, gz=a.g[2]+(b.g[2]-a.g[2])*f;
+  var pull=camera.aspect<0.85?1.5:(camera.aspect<1.2?1.22:1);
+  camera.position.set(
+    gx+(a.p[0]+(b.p[0]-a.p[0])*f-gx)*pull,
+    gy+(a.p[1]+(b.p[1]-a.p[1])*f-gy)*pull,
+    gz+(a.p[2]+(b.p[2]-a.p[2])*f-gz)*pull);
+  controls.target.set(gx,gy,gz);
+  camera.lookAt(controls.target);
+}
+function fmt(t){var m=Math.floor(t/60),s=Math.floor(t%60);return m+":"+(s<10?"0":"")+s;}
+
+var playBtn=document.getElementById("play"),scrub=document.getElementById("scrub"),
+    clock=document.getElementById("clock"),capAct=document.getElementById("capAct"),
+    capLine=document.getElementById("capLine"),caption=document.getElementById("caption"),
+    actsEl=document.getElementById("acts");
+var playing=false,time=0,speedIdx=0,SPEEDS=[1,10,60],scrubbing=false,actBtns=[];
+ACTS.forEach(function(act,i){
+  var b=document.createElement("button");b.type="button";
+  b.textContent=["I · Arrival","II · Vortex","III · Slabs","IV · Cloud Sea","V · Hero"][i]+" "+fmt(act.t);
+  b.addEventListener("click",function(){seek(act.t);});
+  actsEl.appendChild(b);actBtns.push(b);
+});
+function renderUI(){
+  clock.textContent=fmt(time)+" / 3:00";
+  if(!scrubbing)scrub.value=time;
+  scrub.setAttribute("aria-valuetext",fmt(time)+" of 3:00");
+  var idx=0;ACTS.forEach(function(a,i){if(time>=a.t)idx=i;});
+  capAct.textContent=ACTS[idx].name+" · "+ACTS[idx].span;
+  capLine.textContent=ACTS[idx].line;
+  actBtns.forEach(function(b,i){b.setAttribute("aria-current",i===idx?"true":"false");});
+}
+function seek(t){time=Math.min(180,Math.max(0,t));camAt(time);renderUI();}
+function setPlaying(on){
+  if(on&&time>=180)time=0;
+  playing=on;controls.enabled=!on;
+  playBtn.textContent=on?"❚❚ Pause":"▶ Tour Play 3:00";
+  playBtn.setAttribute("aria-pressed",on?"true":"false");
+}
+playBtn.addEventListener("click",function(){setPlaying(!playing);});
+document.getElementById("restart").addEventListener("click",function(){seek(0);setPlaying(true);});
+document.getElementById("speed").addEventListener("click",function(e){
+  speedIdx=(speedIdx+1)%SPEEDS.length;e.currentTarget.textContent="Speed "+SPEEDS[speedIdx]+"×";});
+document.getElementById("cc").addEventListener("click",function(e){
+  var on=caption.style.display!=="none";
+  caption.style.display=on?"none":"";e.currentTarget.setAttribute("aria-pressed",on?"false":"true");});
+document.getElementById("reset").addEventListener("click",function(){
+  setPlaying(false);seek(0);camera.position.copy(HERO_POS);controls.target.copy(HERO_TGT);controls.update();});
+document.getElementById("full").addEventListener("click",function(){
+  if(document.fullscreenElement)document.exitFullscreen();
+  else document.documentElement.requestFullscreen();});
+scrub.addEventListener("pointerdown",function(){scrubbing=true;});
+scrub.addEventListener("pointerup",function(){scrubbing=false;});
+scrub.addEventListener("input",function(){seek(parseFloat(scrub.value));});
+addEventListener("keydown",function(e){
+  if(e.code==="Space"||e.key==="k"){e.preventDefault();setPlaying(!playing);}
+  else if(e.key==="ArrowRight")seek(time+10);
+  else if(e.key==="ArrowLeft")seek(time-10);
+  else if(e.key==="c"||e.key==="C")document.getElementById("cc").click();
+  else if(e.key==="f"||e.key==="F")document.getElementById("full").click();
+});
+addEventListener("resize",function(){
+  camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth,innerHeight);
+});
+
+/* ---------- loop ---------- */
+var last=performance.now(),elapsed=0;
+function tick(now){
+  requestAnimationFrame(tick);
+  var dt=Math.min(0.05,(now-last)/1000);last=now;elapsed+=dt;
+  if(playing){
+    time+=dt*SPEEDS[speedIdx];
+    if(time>=180){time=180;setPlaying(false);}
+    camAt(time);renderUI();
+  }else{
+    controls.update();
+  }
+  vortex.rotation.z=-0.18+elapsed*0.045;
+  earthGroup.rotation.y=elapsed*0.03;
+  cloudGroup.position.y=Math.sin(elapsed*0.16)*0.14;
+  tower.position.y=Math.sin(elapsed*0.22)*0.07;
+  towerLight.intensity=92+Math.sin(elapsed*1.4)*14;
+  renderer.render(scene,camera);
+}
+seek(0);
+requestAnimationFrame(tick);
+window.__cosmic3dgs={scene:scene,camera:camera,seek:seek,acts:ACTS.length,duration:180};
+})();
+</script>
+</body>
+</html>
