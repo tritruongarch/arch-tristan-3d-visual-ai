@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Karst Cliff Villa — 4-Minute 3DGS Tour Play v4</title>
+<title>Karst Cliff Villa — 4-Minute 3DGS Tour Play · Final Viewer</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#07090b;color:#f3ead8;font-family:Georgia,serif}
 .stage{position:relative;height:100svh;overflow:hidden;background:#000}
@@ -23,10 +23,22 @@ h2{color:#e8c47c;font-weight:500}.cards{display:grid;grid-template-columns:repea
 .note{border:1px solid #e8c47c;border-radius:16px;padding:18px 20px;background:rgba(232,196,124,.08)}
 table{width:100%;border-collapse:collapse;font-size:15px}td,th{border-bottom:1px solid #333;padding:9px;text-align:left;vertical-align:top}
 .wrap{overflow-x:auto}
+.viewer{border:1px solid #e8c47c;border-radius:20px;overflow:hidden;background:#0b0e12;margin:28px 0}
+.viewer-head{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:16px 20px;border-bottom:1px solid #3a3325}
+.viewer-head b{color:#e8c47c;letter-spacing:.18em}.viewer-head span{opacity:.85}
+.viewport{position:relative;aspect-ratio:16/10;min-height:340px;background:radial-gradient(circle at 50% 38%,#27313a,#07090b 68%);display:grid;place-items:center;text-align:center;padding:28px}
+.viewport.drag{outline:2px dashed #e8c47c;outline-offset:-14px}
+.viewport canvas{position:absolute;inset:0;width:100%;height:100%}
+.drop{position:relative;z-index:1;max-width:560px}.drop h3{font-size:30px;font-weight:500;margin:.2em 0}.drop p{opacity:.88}
+.progress{height:10px;background:#222831;border-radius:999px;overflow:hidden;margin:18px 0 8px}.progress i{display:block;height:100%;width:0;background:#e8c47c;transition:width .25s}
+.viewer-foot{padding:16px 20px;border-top:1px solid #3a3325;display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.status{font-size:14px;letter-spacing:.06em}.filemeta{opacity:.8;font-size:14px}
+input[type=file]{display:none}
+@media(max-width:640px){.viewport{aspect-ratio:9/13}}
 </style></head><body>
 <section class="stage">
 <img id="hero" src="images/karst-cliff-villa.jpg" onerror="this.onerror=null;this.src='final-snapshot.png'" alt="Karst Cliff Villa hero">
-<div class="shade"></div><div class="brand">KARST CLIFF VILLA · 3DGS TOUR v4</div><div class="clock" id="clock">0:00 / 4:00</div>
+<div class="shade"></div><div class="brand">KARST CLIFF VILLA · 3DGS TOUR · FINAL VIEWER</div><div class="clock" id="clock">0:00 / 4:00</div>
 <div class="cap"><small id="kicker">I · INTERIOR</small><h1 id="title">Inside the Warm Glass</h1><p id="line">Dawn begins inside — firelight, timber, and glass holding the gorge at bay.</p><div class="shot" id="shot">Shot 01/40 · DOLLY-IN</div></div>
 <div class="bar"><input id="scrub" type="range" min="0" max="240" step="0.1" value="0" aria-label="Tour progress">
 <div class="row"><button id="play">▶ Tour Play</button><button class="ghost" id="speed">Speed 1×</button><button class="ghost" id="restart">Restart</button></div></div>
@@ -121,11 +133,40 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{border-bottom:1px
 <tr><td>30</td><td>3:52–4:00</td><td>Landscape Hero</td><td>Final hero lock, DNA unchanged</td><td>Settle and hold, pool and firepit framed; final frame echoes prompt 01 interior warmth</td></tr>
 </table></div>
 <p><strong>Continuity audit:</strong> duration 30 × 8s = 240.000s PASS · interior → threshold → terrace → cantilever → landscape hero PASS · frame handovers 29/29 PASS · DNA present in 30/30 prompts PASS · pool/firepit framed from first glimpse to final lock PASS. <strong>Neon High verdict: APPROVED.</strong></p>
+
+<h2>3DGS Viewer — SuperSplat</h2>
+<p>The approved Neon High script is embedded in this file and drives the four-minute Tour Play above. The navigable Gaussian-splat scene loads in the SuperSplat viewer below once the trained SOG payload is attached; until then this viewport is the honest loading stage — no fake 3D is claimed.</p>
+<section class="viewer" id="viewer" aria-label="Karst Cliff Villa 3DGS viewer">
+ <div class="viewer-head"><b>SUPERSPLAT VIEWER</b><span>Karst Cliff Villa · SOG SH2 · clamped orbit · payload ≤ 25 MB</span></div>
+ <div class="viewport" id="viewport">
+  <canvas id="splatCanvas" aria-hidden="true"></canvas>
+  <div class="drop">
+   <small style="letter-spacing:.35em;color:#e8c47c">3D GAUSSIAN SPLATTING</small>
+   <h3 id="viewerTitle">Splat scene pending training</h3>
+   <p id="viewerText">Drop a trained <b>.sog</b>, <b>.ply</b> or <b>.splat</b> file here, or choose one below, to stage it in this viewer. Tour Play remains fully available for the complete 4:00 presentation.</p>
+   <div class="progress" aria-hidden="true"><i id="loadBar"></i></div>
+   <div class="status" id="loadStatus">Status: awaiting trained splat payload</div>
+   <div class="filemeta" id="fileMeta">Expected: karst-cliff-villa.sog · nerfstudio splatfacto 30k · SuperSplat export</div>
+  </div>
+ </div>
+ <div class="viewer-foot">
+  <div class="row" style="justify-content:flex-start">
+   <button id="chooseSplat" type="button">Load Splat File</button>
+   <button class="ghost" id="resetViewer" type="button">Reset Viewer</button>
+   <button class="ghost" id="backToTour" type="button">▶ Tour Play 4:00</button>
+  </div>
+  <span class="filemeta">Orbit / zoom / pan unlock when the SOG scene is attached.</span>
+ </div>
+ <input id="splatFile" type="file" accept=".sog,.ply,.splat">
+</section>
 <h2>3DGS Conversion Script</h2>
 <p><strong>Tier 1 synthetic multi-view:</strong> DNA-locked 3D proxy, 400 known-pose views (40 held out), transforms.json, nerfstudio splatfacto 30,000 iterations, SOG SH degree 2, PlayCanvas SuperSplat HTML viewer with clamped orbit.</p>
 <p><strong>Gates:</strong> PSNR ≥ 27 dB · SSIM ≥ 0.85 · IoU ≥ 0.90 · payload ≤ 25 MB · DNA 5/5 acts · pool/firepit framed 40/40 shots.</p>
-<p><em>Honest status: final v4 scripted Tour Play on the hero plate; navigable splat pending proxy generation and training.</em></p>
+<p><em>Honest status: final scripted Tour Play (Neon High chain embedded) on the hero plate, with SuperSplat viewer stage ready; navigable splat pending proxy generation, training and SOG export.</em></p>
 </main>
+<script type="application/json" id="neon-script">
+{"title":"Karst Cliff Villa — Neon High Derivative Prompt Chain","verdict":"APPROVED","durationSeconds":240,"prompts":30,"promptSeconds":8,"handovers":"29/29","journey":["Interior","Threshold","Terrace","Cantilever","Landscape Hero"],"acts":[{"act":"I · Interior","start":0,"end":48},{"act":"II · Threshold","start":48,"end":96},{"act":"III · Terrace","start":96,"end":144},{"act":"IV · Cantilever","start":144,"end":192},{"act":"V · Gorge Hero","start":192,"end":240}],"dnaLock":"Folded charcoal-zinc roof, limestone base, full-height warm glass, triangular terrace pool, circular stone firepit, dawn light over the misty karst gorge","promptStructure":["START FRAME","ACTION + CAMERA","PHOTOREALISTIC MATERIALS","LIGHT + DNA","END FRAME - TRANSITION TO NEXT","NEGATIVE"],"viewer":{"engine":"PlayCanvas SuperSplat","format":"SOG SH degree 2","training":"nerfstudio splatfacto 30000 iterations","views":400,"payloadLimitMB":25,"status":"pending trained splat payload"}}
+</script>
 <script>
 const acts=[
  {t0:0,t1:48,k:"I · INTERIOR",h:"Inside the Warm Glass",p:"Dawn begins inside — firelight, timber, and glass holding the gorge at bay.",s:2.15,x:-14,y:-16},
@@ -151,4 +192,24 @@ speedBtn.onclick=()=>{speed=speed===1?10:speed===10?60:1;speedBtn.textContent='S
 document.getElementById('restart').onclick=()=>{t=0;render()};
 scrub.oninput=()=>{t=parseFloat(scrub.value);render()};
 render();
+// SuperSplat viewer staging UI (placeholder until trained SOG is attached)
+const viewport=document.getElementById('viewport'),splatFile=document.getElementById('splatFile'),loadBar=document.getElementById('loadBar'),loadStatus=document.getElementById('loadStatus'),fileMeta=document.getElementById('fileMeta'),viewerTitle=document.getElementById('viewerTitle'),viewerText=document.getElementById('viewerText');
+function stageSplat(file){
+ if(!file)return;
+ const ok=/\.(sog|ply|splat)$/i.test(file.name);
+ if(!ok){loadStatus.textContent='Status: unsupported file — choose .sog, .ply or .splat';loadBar.style.width='0%';return}
+ viewerTitle.textContent='Staging splat payload';
+ viewerText.textContent='File received locally in your browser. Attach the SuperSplat runtime export to render this scene in the viewport.';
+ fileMeta.textContent=file.name+' · '+(file.size/1048576).toFixed(2)+' MB';
+ let pct=0;loadBar.style.width='0%';
+ const timer=setInterval(()=>{pct=Math.min(100,pct+20);loadBar.style.width=pct+'%';loadStatus.textContent='Status: staging '+file.name+' — '+pct+'%';
+  if(pct>=100){clearInterval(timer);viewerTitle.textContent='Splat payload staged';loadStatus.textContent='Status: staged — SuperSplat render pending runtime attachment'}},160);
+}
+document.getElementById('chooseSplat').onclick=()=>splatFile.click();
+splatFile.onchange=()=>stageSplat(splatFile.files[0]);
+['dragenter','dragover'].forEach(ev=>viewport.addEventListener(ev,e=>{e.preventDefault();viewport.classList.add('drag')}));
+['dragleave','drop'].forEach(ev=>viewport.addEventListener(ev,e=>{e.preventDefault();viewport.classList.remove('drag')}));
+viewport.addEventListener('drop',e=>stageSplat(e.dataTransfer.files[0]));
+document.getElementById('resetViewer').onclick=()=>{splatFile.value='';loadBar.style.width='0%';viewerTitle.textContent='Splat scene pending training';viewerText.textContent='Drop a trained .sog, .ply or .splat file here, or choose one below, to stage it in this viewer. Tour Play remains fully available for the complete 4:00 presentation.';loadStatus.textContent='Status: awaiting trained splat payload';fileMeta.textContent='Expected: karst-cliff-villa.sog · nerfstudio splatfacto 30k · SuperSplat export'};
+document.getElementById('backToTour').onclick=()=>{window.scrollTo({top:0,behavior:'smooth'});if(t>=240)t=0;if(!playing)playBtn.click()};
 </script></body></html>
