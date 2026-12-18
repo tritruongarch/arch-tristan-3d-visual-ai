@@ -29,3 +29,5 @@ Design exploration begins with a single architectural image. From there, the con
 ---
 
 *Arch Tristan — architectural visualisation through Gaussian splatting and AI-assisted design.*
+
+<!-- pages deploy trigger -->
