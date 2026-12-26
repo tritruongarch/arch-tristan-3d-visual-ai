@@ -1,30 +1,210 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Verdant Twin Towers — Photoreal Reference Viewer</title>
-<meta name="description" content="Photoreal reference-clip viewer for Verdant Twin Towers, paired with the interactive 536,071-splat 3DGS viewer. Concept visualisation — not for construction.">
-<style>
-*{box-sizing:border-box}html,body{margin:0;height:100%;background:#041018;color:#fff;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;overflow:hidden}
-.stage{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 50% 20%,#12394a,#041018 65%)}
-video{width:min(100vw,calc(100vh*9/16));height:min(100vh,calc(100vw*16/9));object-fit:cover;cursor:ew-resize;touch-action:none;box-shadow:0 30px 90px #000c}
-.bar{position:fixed;left:14px;right:14px;top:14px;display:flex;justify-content:space-between;gap:12px;pointer-events:none}
-.card{pointer-events:auto;background:#041018b8;border:1px solid #ffffff2b;border-radius:18px;padding:13px 16px;backdrop-filter:blur(16px)}
-h1{font-size:clamp(18px,3vw,30px);margin:0;letter-spacing:.02em}.sub{opacity:.78;font-size:12px;margin-top:4px}
-.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;display:flex;gap:8px;background:#041018c9;border:1px solid #ffffff2b;padding:8px;border-radius:999px;backdrop-filter:blur(16px);max-width:96vw;overflow:auto}
-button,a{color:#fff;text-decoration:none;border:0;background:#ffffff18;padding:10px 15px;border-radius:999px;font:600 13px inherit;white-space:nowrap;cursor:pointer}button.active{background:#19c37d;color:#032116}
-.hint{position:fixed;right:16px;bottom:76px;font-size:12px;background:#041018a6;padding:8px 11px;border-radius:999px}
-@media(max-width:640px){.card{padding:10px 12px}.sub{display:none}.hint{display:none}}
-</style></head><body>
-<main class="stage"><video id="clip" src="https://tritruongarch.github.io/verdant-twin-towers-3dgs/assets/verdant-reference.mp4" poster="https://tritruongarch.github.io/verdant-twin-towers-3dgs/assets/verdant-reference-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Verdant Twin Towers photoreal reference clip"></video></main>
-<header class="bar"><section class="card"><h1>VERDANT TWIN TOWERS</h1><div class="sub">Photoreal reference viewer · Drag horizontally to scrub · Concept visualisation — not for construction</div></section><section class="card"><strong id="time">0.0s</strong><div class="sub">720 × 1280 · 24 fps</div></section></header>
-<div class="hint">Drag = scrub · Space = play / pause</div>
-<nav class="nav"><button id="play" class="active">Pause</button><button id="restart">Restart</button><a href="https://tritruongarch.github.io/verdant-twin-towers-3dgs/">536K 3DGS</a><a href="https://tritruongarch.github.io/verdant-twin-towers-3dgs/neon.html">Neon Engine</a><a href="https://tritruongarch.github.io/verdant-twin-towers-3dgs/architect.html">Architect</a><a href="https://tritruongarch.github.io/verdant-twin-towers-3dgs/credits.html">Data / Credits</a><a href="portfolio-archive.html">Portfolio</a></nav>
-<script>
-const v=document.getElementById('clip'),play=document.getElementById('play'),time=document.getElementById('time');let drag=false,x=0,t=0;
-const sync=()=>{play.textContent=v.paused?'Play':'Pause';play.classList.toggle('active',!v.paused)};
-play.onclick=()=>v.paused?v.play():v.pause();document.getElementById('restart').onclick=()=>{v.currentTime=0;v.play()};
-v.addEventListener('play',sync);v.addEventListener('pause',sync);v.addEventListener('timeupdate',()=>time.textContent=v.currentTime.toFixed(1)+'s');
-v.addEventListener('pointerdown',e=>{drag=true;x=e.clientX;t=v.currentTime;v.pause();v.setPointerCapture(e.pointerId)});
-v.addEventListener('pointermove',e=>{if(drag&&v.duration)v.currentTime=Math.max(0,Math.min(v.duration-.04,t+(e.clientX-x)/innerWidth*v.duration))});
-v.addEventListener('pointerup',()=>{drag=false;v.play()});
-addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();v.paused?v.play():v.pause()}if(e.key==='ArrowRight')v.currentTime+=.5;if(e.key==='ArrowLeft')v.currentTime-=.5});
-</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Verdant Twin Towers — Photoreal Free Orbit · Three.js r188</title>
+  <meta
+    name="description"
+    content="Photoreal free-orbit Verdant Twin Towers built inside Three.js r188: 536,071-splat 3DGS + procedural city map combo, HDRI environment lighting, sun, fog and ACES. Single-image volumetric pseudo-3DGS · NOT FOR CONSTRUCTION."
+  />
+  <link rel="stylesheet" href="https://tritruongarch.github.io/verdant-twin-towers-3dgs/styles.css" />
+
+  <!-- Exact Three.js r188 (0.188.0) Import Map — pinned locally from npm three@0.188.0, no floating latest -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://tritruongarch.github.io/verdant-twin-towers-3dgs/vendor/three-0.188.0/build/three.module.js",
+        "three/addons/": "https://tritruongarch.github.io/verdant-twin-towers-3dgs/vendor/three-0.188.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body data-environment="photoreal" data-ply-url="https://tritruongarch.github.io/verdant-twin-towers-3dgs/assets/verdant-twin-towers.ply">
+  <div id="app" data-three-pin="0.188.0" data-ready="false">
+    <main id="stage">
+      <canvas id="viewer-canvas" aria-label="Verdant Twin Towers interactive 3D Gaussian Splatting viewer"></canvas>
+    </main>
+
+    <!-- Top Brand + Provenance + Diagnostics HUD -->
+    <header class="top-bar ui-chrome">
+      <section class="brand-card" aria-label="Scene provenance">
+        <div class="brand-title-row">
+          <h1 class="brand-title">Verdant Twin Towers · Photoreal</h1>
+          <span class="badge-r188">Three.js r188 · 536,071 splats · Map + HDRI</span>
+        </div>
+        <p class="provenance-stamp">
+          Single-image volumetric pseudo-3DGS · Dimensions TBD [UNVERIFIED — DO NOT LOCK] · NOT FOR CONSTRUCTION
+        </p>
+      </section>
+
+      <aside id="hud-panel" class="hud-panel" aria-label="Renderer telemetry">
+        <div class="hud-row">
+          <span class="hud-label">Frame Rate</span>
+          <span id="hud-fps" class="hud-val accent">—</span>
+        </div>
+        <div class="hud-row">
+          <span class="hud-label">Splats</span>
+          <span id="hud-splats" class="hud-val">536,071 / 536,071 (100%)</span>
+        </div>
+        <div class="hud-row">
+          <span class="hud-label">Engine</span>
+          <span id="hud-three" class="hud-val">Three.js r188 (0.188.0)</span>
+        </div>
+        <div class="hud-row">
+          <span class="hud-label">EWA Filter</span>
+          <span id="hud-ewa" class="hud-val">synthetic-volumetric · aa:false · 0.3</span>
+        </div>
+        <div class="hud-row">
+          <span class="hud-label">Depth Sort</span>
+          <span id="hud-sort" class="hud-val">—</span>
+        </div>
+        <div class="hud-row">
+          <span class="hud-label">Canvas / DPR</span>
+          <span id="hud-dpr" class="hud-val">—</span>
+        </div>
+        <div class="hud-row">
+          <span class="hud-label">Orbit Pose</span>
+          <span id="hud-angle" class="hud-val">Az 0.0° · El +0.0°</span>
+        </div>
+        <div class="hud-row">
+          <span class="hud-label">Load Time</span>
+          <span id="hud-load" class="hud-val">—</span>
+        </div>
+        <div id="hud-prov" class="hud-prov">
+          Single-image volumetric pseudo-3DGS · Dimensions TBD [UNVERIFIED — DO NOT LOCK] · NOT FOR CONSTRUCTION
+        </div>
+      </aside>
+    </header>
+
+    <!-- Bottom Controls + Quality/EWA Drawer -->
+    <nav class="bottom-dock ui-chrome" aria-label="Viewer controls">
+      <section id="settings-drawer" class="settings-drawer hidden" aria-label="Quality and EWA antialiasing settings">
+        <div class="setting-group">
+          <label for="select-quality">Quality &amp; Density</label>
+          <select id="select-quality"></select>
+          <p id="quality-note" class="setting-note"></p>
+        </div>
+        <div class="setting-group">
+          <label for="select-ewa">EWA / Antialiasing (Provenance)</label>
+          <select id="select-ewa"></select>
+          <p id="ewa-note" class="setting-note"></p>
+        </div>
+      </section>
+
+      <div class="control-bar">
+        <button id="btn-orbit" class="btn is-active" type="button" aria-pressed="true" title="Toggle 8s auto-orbit (Space)">
+          Pause
+        </button>
+        <button id="btn-reset" class="btn" type="button" title="Reset to Hero Frame 0 (R)">
+          Reset 0°
+        </button>
+
+        <span class="divider" aria-hidden="true"></span>
+
+        <div class="angle-group" role="group" aria-label="Orbit angle presets">
+          <button class="btn btn-angle active" type="button" data-angle="0">0°</button>
+          <button class="btn btn-angle" type="button" data-angle="90">90°</button>
+          <button class="btn btn-angle" type="button" data-angle="180">180°</button>
+          <button class="btn btn-angle" type="button" data-angle="270">270°</button>
+        </div>
+
+        <span class="divider" aria-hidden="true"></span>
+
+        <button id="btn-frame" class="btn" type="button" aria-pressed="false" title="Toggle 9:16 portrait hero frame">
+          9:16 Frame
+        </button>
+        <button id="btn-hud" class="btn is-active" type="button" aria-pressed="true" title="Toggle telemetry HUD (H)">
+          HUD
+        </button>
+        <button id="btn-clip" class="btn" type="button" aria-pressed="false" title="Photoreal reference clip">Photoreal Clip</button>
+        <a class="btn" href="https://tritruongarch.github.io/verdant-twin-towers-3dgs/" title="536K 3DGS viewer">536K 3DGS</a>
+        <a class="btn" href="https://tritruongarch.github.io/verdant-twin-towers-3dgs/neon.html" title="Neon Engine">Neon Engine</a>
+        <a class="btn" href="https://tritruongarch.github.io/verdant-twin-towers-3dgs/architect.html" title="Architect">Architect</a>
+        <a class="btn" href="https://tritruongarch.github.io/verdant-twin-towers-3dgs/credits.html" title="Data and credits">Credits</a>
+        <a class="btn" href="portfolio-archive.html" title="Portfolio">Portfolio</a>
+        <button id="btn-settings" class="btn" type="button" aria-pressed="false" title="Quality and EWA filter settings">
+          Quality / EWA
+        </button>
+      </div>
+    </nav>
+
+    <!-- Loading Progress Overlay -->
+    <section id="loading-overlay" class="overlay" aria-live="polite">
+      <div class="overlay-card">
+        <h2>Verdant Twin Towers · 3DGS</h2>
+        <p id="loading-stage" class="overlay-stage">Initializing Three.js r188 WebGL2…</p>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+          <div id="loading-bar-fill" class="progress-fill"></div>
+        </div>
+        <p id="loading-meta" class="overlay-meta">0.0 / 34.8 MB · stride=1 (536,071 splats)</p>
+        <p class="overlay-stamp">
+          Single-image volumetric pseudo-3DGS · Dimensions TBD [UNVERIFIED — DO NOT LOCK] · NOT FOR CONSTRUCTION
+        </p>
+      </div>
+    </section>
+
+    <!-- Error Overlay -->
+    <section id="error-overlay" class="overlay hidden" role="alert">
+      <div class="overlay-card">
+        <h2>Unable to Load 3DGS Scene</h2>
+        <p id="error-message" class="error-text">An unexpected error occurred.</p>
+        <button id="retry-btn" class="btn is-active" type="button">Retry Load</button>
+        <p class="overlay-stamp">
+          Single-image volumetric pseudo-3DGS · Dimensions TBD [UNVERIFIED — DO NOT LOCK] · NOT FOR CONSTRUCTION
+        </p>
+      </div>
+    </section>
+
+    <!-- Photoreal reference clip overlay (AWS rotate spec: 900px = 360°) -->
+    <section id="clip-overlay" class="overlay hidden" aria-label="Photoreal reference clip">
+      <div class="overlay-card" style="max-width:min(94vw,520px)">
+        <video id="clip-video" src="https://tritruongarch.github.io/verdant-twin-towers-3dgs/assets/verdant-reference.mp4" poster="https://tritruongarch.github.io/verdant-twin-towers-3dgs/assets/verdant-reference-poster.jpg" muted loop playsinline preload="metadata" style="width:100%;max-height:68dvh;object-fit:cover;border-radius:12px;cursor:grab;touch-action:none"></video>
+        <p class="overlay-stage">Drag = rotate azimuth (900px = 360°) · <span id="clip-time">0.0s</span></p>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+          <button id="clip-play" class="btn is-active" type="button">Play</button>
+          <button id="clip-rotate" class="btn" type="button" aria-pressed="true">Rotate</button>
+          <button id="clip-close" class="btn" type="button">Free Orbit</button>
+        </div>
+        <p class="overlay-stamp">Photoreal reference clip · Concept visualisation — NOT FOR CONSTRUCTION</p>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="https://tritruongarch.github.io/verdant-twin-towers-3dgs/src/main.js"></script>
+
+  <script>
+  (() => { // Photoreal clip: scrub + AWS rotate (900px/full orbit, inertia 0.92)
+    const ov=document.getElementById('clip-overlay'),v=document.getElementById('clip-video'),
+      btn=document.getElementById('btn-clip'),play=document.getElementById('clip-play'),
+      rot=document.getElementById('clip-rotate'),time=document.getElementById('clip-time');
+    let rotate=true,drag=false,x=0,t=0,vel=0,samples=[],raf=0,wasPlaying=false;
+    const wrap=s=>{const d=v.duration;return d?((s%d)+d)%d:0};
+    const sync=()=>{play.textContent=v.paused?'Play':'Pause';play.classList.toggle('is-active',!v.paused)};
+    btn.onclick=()=>{ov.classList.remove('hidden');btn.setAttribute('aria-pressed','true');v.play().catch(()=>{})};
+    document.getElementById('clip-close').onclick=()=>{ov.classList.add('hidden');btn.setAttribute('aria-pressed','false');v.pause()};
+    play.onclick=()=>v.paused?v.play():v.pause();
+    rot.onclick=()=>{rotate=!rotate;rot.setAttribute('aria-pressed',String(rotate));rot.classList.toggle('is-active',rotate)};
+    rot.classList.add('is-active');
+    v.addEventListener('play',sync);v.addEventListener('pause',sync);
+    v.addEventListener('timeupdate',()=>time.textContent=v.currentTime.toFixed(1)+'s');
+    const inertia=()=>{if(Math.abs(vel)<=4){vel=0;if(wasPlaying)v.play().catch(()=>{});return}
+      v.currentTime=wrap(v.currentTime+vel/60*(v.duration/900));vel*=0.92;raf=requestAnimationFrame(inertia)};
+    v.addEventListener('pointerdown',e=>{drag=true;x=e.clientX;t=v.currentTime;wasPlaying=!v.paused;
+      vel=0;cancelAnimationFrame(raf);samples=[{x,t:performance.now()}];v.pause();
+      try{v.setPointerCapture(e.pointerId)}catch(_){}});
+    v.addEventListener('pointermove',e=>{if(!drag||!v.duration)return;
+      samples.push({x:e.clientX,t:performance.now()});
+      while(samples.length>2&&performance.now()-samples[0].t>60)samples.shift();
+      v.currentTime=rotate?wrap(t+(e.clientX-x)*(v.duration/900))
+        :Math.max(0,Math.min(v.duration-.04,t+(e.clientX-x)/innerWidth*v.duration))});
+    const end=()=>{if(!drag)return;drag=false;
+      if(rotate&&samples.length>1){const a=samples[0],b=samples[samples.length-1],dt=(b.t-a.t)/1000;
+        vel=dt>0?Math.max(-2500,Math.min(2500,(b.x-a.x)/dt)):0;
+        if(Math.abs(vel)>4){raf=requestAnimationFrame(inertia);return}}
+      if(wasPlaying)v.play().catch(()=>{})};
+    v.addEventListener('pointerup',end);v.addEventListener('pointercancel',end);
+  })();
+  </script>
+</body>
+</html>
